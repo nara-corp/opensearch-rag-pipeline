@@ -1,0 +1,62 @@
+{
+  "//": "일반 검색어 검색. 저장 후 브라우저 새로고침하면 바로 반영 (서버 재시작 불필요)",
+  "from": "{{from}}",
+  "size": "{{size}}",
+  "track_total_hits": true,
+  "_source": ["law_name"],
+  "query": {
+    "function_score": {
+      "query": {
+        "bool": {
+          "must": {
+            "multi_match": {
+              "query": "{{q}}",
+              "fields": ["article_title^2", "text"]
+            }
+          },
+          "should": [
+            { "match": { "law_name": { "query": "{{q}}", "boost": 2 } } },
+            { "multi_match": {
+                "query": "{{q}}",
+                "fields": ["article_title^2", "text"],
+                "type": "phrase", "slop": 2, "boost": 2 } }
+          ],
+          "filter": { "terms": { "is_deleted": "{{is_deleted}}" } }
+        }
+      },
+      "functions": [
+        { "filter": { "term": { "law_type": "법률" } }, "weight": 1.2 },
+        { "filter": { "term": { "law_type": "시행령" } }, "weight": 1.1 }
+      ],
+      "boost_mode": "multiply"
+    }
+  },
+  "collapse": {
+    "//": "법령 하나 = 카드 하나. size 는 오른쪽 창에서 일치 조문을 표시하려면 넉넉하게 (카드에는 상위 3개만 보임)",
+    "field": "law_name.raw",
+    "inner_hits": {
+      "name": "articles",
+      "size": 100,
+      "sort": [{ "_score": "desc" }, { "article_order": "asc" }],
+      "_source": ["law_name", "law_type", "article_no", "article_title",
+                  "article_order", "effective_date", "is_deleted", "text"],
+      "highlight": {
+        "pre_tags": ["<mark>"],
+        "post_tags": ["</mark>"],
+        "encoder": "html",
+        "fields": {
+          "text": { "fragment_size": 160, "number_of_fragments": 1, "no_match_size": 160 },
+          "article_title": { "number_of_fragments": 0 }
+        }
+      }
+    }
+  },
+  "post_filter": "{{law_filter}}",
+  "aggs": {
+    "laws": { "terms": { "field": "law_name.raw", "size": 100, "order": { "_key": "asc" } } },
+    "selected": {
+      "filter": "{{law_filter}}",
+      "aggs": { "law_count": { "cardinality": { "field": "law_name.raw" } } }
+    }
+  }
+}

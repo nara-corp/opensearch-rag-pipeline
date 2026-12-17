@@ -1,0 +1,18 @@
+# 비밀번호
+.env
+.env.*
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 편집기 / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 이전 데모 (참고용, 형상관리 제외)
+search-demo/

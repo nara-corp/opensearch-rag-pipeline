@@ -1,0 +1,15 @@
+{
+  "//": "검색 페이지 오른쪽 법령 전문 패널: 법령 하나의 조문 전체를 조문 순서대로",
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "law_name.raw": "{{law}}" } },
+        { "terms": { "is_deleted": "{{is_deleted}}" } }
+      ]
+    }
+  },
+  "size": 1000,
+  "sort": [{ "article_order": "asc" }],
+  "_source": ["law_name", "law_type", "article_no", "article_title",
+              "article_order", "effective_date", "is_deleted", "text"]
+}

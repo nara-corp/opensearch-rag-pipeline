@@ -1,0 +1,100 @@
+/* AILaw — 공통 스타일
+   원칙: 그림자보다 선, 색은 강조 한 가지, 숫자·조문번호는 열을 맞춘다. */
+:root {
+  --paper: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #18191b;
+  --ink-2: #3b3d42;
+  --muted: #6e7178;
+  --faint: #9b9da2;
+  --rule: #e4e1da;
+  --rule-2: #cdc9bf;
+  --accent: #0e5847;
+  --accent-ink: #0a4537;
+  --accent-soft: #e7f0ec;
+  --mark: #fbe49a;
+  --warn: #9c3b22;
+  --warn-soft: #f8e9e3;
+  --sans: "Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --mono: "D2Coding", "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --header-h: 56px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.6 var(--sans); letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── 상단 바 ─────────────────────────────── */
+.top {
+  position: sticky; top: 0; z-index: 40; height: var(--header-h);
+  background: var(--surface); border-bottom: 1px solid var(--rule);
+}
+.top-in { height: 100%; max-width: 1440px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
+.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; white-space: nowrap; }
+.brand b { font-size: 18px; font-weight: 800; letter-spacing: -0.04em; }
+.brand b i { font-style: normal; color: var(--accent); }
+.brand span { font-size: 12.5px; color: var(--muted); }
+.tabs { display: flex; align-self: stretch; gap: 22px; }
+.tabs a {
+  display: flex; align-items: center; text-decoration: none; font-size: 14.5px; font-weight: 600;
+  color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.top-search { flex: 1; max-width: 560px; }
+.conn { margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.conn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.conn .dot.green { background: #2f8f5b; }
+.conn .dot.yellow { background: #c79a12; }
+.conn .dot.red { background: var(--warn); }
+
+/* ── 검색 입력 ───────────────────────────── */
+.searchbox { display: flex; align-items: stretch; height: 38px; border: 1px solid var(--rule-2); border-radius: 6px; background: var(--surface); }
+.searchbox:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.searchbox input {
+  flex: 1; min-width: 0; border: 0; background: transparent; outline: none;
+  padding: 0 12px; font: inherit; font-size: 15px; color: var(--ink);
+}
+.searchbox input::placeholder { color: var(--faint); }
+.searchbox input::-webkit-search-cancel-button { display: none; }
+.searchbox .kbd { align-self: center; margin-right: 8px; font: 11px var(--mono); color: var(--faint); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; }
+.searchbox button { border: 0; border-left: 1px solid var(--rule-2); background: var(--ink); color: #fff; padding: 0 16px; border-radius: 0 5px 5px 0; font-weight: 600; font-size: 14px; }
+.searchbox button:hover { background: #000; }
+.searchbox.big { height: 52px; border-radius: 8px; }
+.searchbox.big input { font-size: 17px; padding: 0 16px; }
+.searchbox.big button { padding: 0 24px; font-size: 15px; border-radius: 0 7px 7px 0; }
+
+/* ── 공용 조각 ───────────────────────────── */
+.tag {
+  display: inline-block; font-size: 11.5px; font-weight: 600; line-height: 18px; padding: 0 6px;
+  border: 1px solid var(--rule-2); border-radius: 3px; color: var(--ink-2); white-space: nowrap; vertical-align: 2px;
+}
+.tag.law { border-color: var(--accent); color: var(--accent); }
+.tag.del { border-color: var(--warn); color: var(--warn); }
+.textlink { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; font-size: 13.5px; text-decoration: none; }
+.textlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btn {
+  height: 32px; padding: 0 12px; border: 1px solid var(--rule-2); background: var(--surface); border-radius: 5px;
+  font-size: 13.5px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+}
+.btn:hover { border-color: var(--ink-2); color: var(--ink); }
+.btn[disabled] { opacity: .4; cursor: default; }
+.btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.err { border: 1px solid var(--warn); background: var(--warn-soft); color: var(--warn); border-radius: 6px; padding: 14px 16px; white-space: pre-wrap; font-size: 13.5px; }
+.skeleton { background: linear-gradient(90deg, #efede8 0%, #f6f5f1 50%, #efede8 100%); background-size: 200% 100%; animation: sk 1.2s linear infinite; border-radius: 3px; }
+@keyframes sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (max-width: 720px) {
+  .top-in { padding: 0 14px; gap: 16px; }
+  .brand span, .conn span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

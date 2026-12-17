@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법령 검색 · AILaw</title>
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/search.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><b>AI<i>Law</i></b><span>법령 조문 검색</span></a>
+    <nav class="tabs" aria-label="주요 메뉴">
+      <a href="/" aria-current="page">검색</a>
+      <a href="/notes">패치노트</a>
+    </nav>
+    <form class="top-search" id="topForm" role="search" hidden>
+      <div class="searchbox">
+        <label class="sr-only" for="topQ">검색어</label>
+        <input type="search" id="topQ" name="q" autocomplete="off" placeholder="법령명, 조문 제목, 내용">
+        <span class="kbd" aria-hidden="true">/</span>
+        <button type="submit">검색</button>
+      </div>
+    </form>
+    <div class="conn" id="conn" title=""><span class="dot" id="dot"></span><span id="connText">연결 확인 중</span></div>
+  </div>
+</header>
+
+<!-- 검색 전 첫 화면 -->
+<main class="home" id="home" hidden>
+  <div class="home-in">
+    <h1>법령 조문 검색</h1>
+    <p class="lede">법령명, 조문 제목, 조문 내용을 키워드로 찾습니다. 결과는 법령별로 묶여서 보입니다.</p>
+    <form id="homeForm" role="search">
+      <div class="searchbox big">
+        <label class="sr-only" for="homeQ">검색어</label>
+        <input type="search" id="homeQ" name="q" autocomplete="off" placeholder="예: 상가 계약 갱신 요구">
+        <button type="submit">검색</button>
+      </div>
+    </form>
+    <div class="home-cols">
+      <section>
+        <h2>예시 검색어</h2>
+        <ul class="examples" id="examples"></ul>
+      </section>
+      <section>
+        <h2>최근 패치노트 <a class="textlink" href="/notes">전체 보기</a></h2>
+        <ul class="recent" id="recent"><li class="muted">불러오는 중</li></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- 검색 결과 -->
+<main class="results" id="results" hidden>
+  <div class="summary" id="summary"></div>
+  <div class="grid" id="grid">
+    <aside class="rail" id="rail" aria-label="결과 좁히기"></aside>
+    <section class="list" aria-live="polite">
+      <div id="cards"></div>
+      <nav class="pager" id="pager" aria-label="페이지"></nav>
+      <details class="debug" id="debug" hidden>
+        <summary>보낸 쿼리 보기 <span>web/queries/search.json</span></summary>
+        <div class="debug-bar"><button type="button" class="btn" id="copyQuery">복사</button>
+          <span class="muted">Dashboards Dev Tools에 붙여 <code>GET law_provisions/_search</code>로 실험할 수 있습니다.</span></div>
+        <pre id="debugPre"></pre>
+      </details>
+    </section>
+    <aside class="reader" id="reader" hidden aria-label="법령 전문">
+      <div class="reader-h">
+        <div class="reader-row">
+          <span id="rType"></span>
+          <span class="muted" id="rStat"></span>
+          <button type="button" class="x" id="rClose" aria-label="닫기 (Esc)">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <h2 id="rTitle"></h2>
+        <div class="reader-tools">
+          <div class="seg" role="group" aria-label="보기">
+            <button type="button" class="on" data-view="all">전체 조문</button>
+            <button type="button" data-view="hit">일치 조문만</button>
+          </div>
+          <label class="sr-only" for="rJump">조문으로 이동</label>
+          <select id="rJump"></select>
+        </div>
+      </div>
+      <div class="reader-b" id="rBody"></div>
+    </aside>
+  </div>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="/assets/common.js"></script>
+<script src="/assets/search.js"></script>
+</body>
+</html>
